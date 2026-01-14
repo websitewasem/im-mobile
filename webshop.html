@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webshop - IM-Mobile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/webshop.css">
+    <script src="js/webshop.js" defer></script>
+    <link rel="stylesheet" href="/css/hamburger.css">
+    <script src="/js/hamburger.js" defer></script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/img/favicon/site.webmanifest">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="contact-info">
+            <a href="#" onclick="showPhoneOptions()" id="phoneLink">📞 +31655628064</a>
+            <a href="mailto:info@im-mobile.nl">✉️ info@im-mobile.nl</a>
+            <a href="https://maps.app.goo.gl/xRvQuyTH49kNkJ2U8" target="_blank">📍 Hardenberg</a>
+        <div class="rating">
+            <span>⭐⭐⭐⭐⭐ 4.7</span>
+            <span>Sterren op Google</span>
+        </div>
+        </div>
+    </div>
+    <header>
+            <div class="header-content">
+                <a class="headertitle" href="index.html">IM-MOBILE</a>
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">Over ons</a></li>
+                        <li><a href="verkoop.html">Verkoop</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="webshop.html">Webshop</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Mijn Account</a></li>
+                        <li><a href="reparatie.html" class="repair-btn">MELD JE REPARATIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <button class="hamburger" id="hamburger">☰</button>
+        </header>
+
+    <main>
+        <div class="container">
+            <div class="webshop-hero">
+                <h1>📱 IM-Mobile Webshop</h1>
+                <p>Ontdek onze collectie van hoogwaardige telefoons</p>
+            </div>
+
+            <div class="filters-section">
+                <div class="filters">
+                    <select id="merkFilter">
+                        <option value="">Alle merken</option>
+                        <option value="Apple">Apple</option>
+                        <option value="Samsung">Samsung</option>
+                        <option value="Google">Google</option>
+                        <option value="OnePlus">OnePlus</option>
+                        <option value="Huawei">Huawei</option>
+                        <option value="Xiaomi">Xiaomi</option>
+                    </select>
+
+                    <select id="conditieFilter">
+                        <option value="">Alle condities</option>
+                        <option value="Nieuw">Nieuw</option>
+                        <option value="Als nieuw">Als nieuw</option>
+                        <option value="Zeer goed">Zeer goed</option>
+                        <option value="Goed">Goed</option>
+                        <option value="Refurbished">Refurbished</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productenGrid" class="producten-grid">
+                <div class="loading">
+                    <p>Producten laden...</p>
+                </div>
+            </div>
+
+            <div id="geenProducten" class="geen-producten" style="display: none;">
+                <h3>Nog geen producten beschikbaar</h3>
+                <p>Onze webshop wordt momenteel gevuld met geweldige telefoons!</p>
+                <p>Neem contact met ons op voor beschikbare toestellen:</p>
+                <div class="contact-buttons">
+                    <a href="contact.html" class="btn btn-primary">Contact</a>
+                    <a href="tel:+310523255001" class="btn btn-secondary">Bel ons</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p id="alge-voorwaarde">&copy; 2025 IM-Mobile. Alle rechten voorbehouden.</p>
+        <p><a href="algemene-voorwaarden.html">Algemene Voorwaarden</a></p>
+    </footer>
+    <script src="/js/script.js"></script>
+</body>
+</html>

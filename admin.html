@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Admin - Geplande Reparaties</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/admin.js" defer></script>
+  <link rel="stylesheet" href="/css/hamburger.css">
+  <script src="/js/hamburger.js" defer></script>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/img/favicon/site.webmanifest">
+</head>
+<body>
+  <div class="top-bar">
+        <div class="contact-info">
+            <a href="tel:+310523255001">📞 +31 0523 255 001</a>
+            <a href="mailto:info@im-mobile.nl">✉️ info@im-mobile.nl</a>
+            <a href="https://maps.app.goo.gl/xRvQuyTH49kNkJ2U8" target="_blank">📍 Hardenberg</a>
+        <div class="rating">
+            <span>⭐⭐⭐⭐⭐ 4.7</span>
+            <span>Sterren op Google</span>
+            </div>
+        </div>
+    </div>
+  <header>
+            <div class="header-content">
+                <a class="headertitle" href="index.html">IM-MOBILE</a>
+                <nav id="nav-menu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">Over ons</a></li>
+                        <li><a href="verkoop.html">Verkoop</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="webshop.html">Webshop</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Mijn Account</a></li>
+                        <li><a href="reparatie.html" class="repair-btn">MELD JE REPARATIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <button class="hamburger" id="hamburger">☰</button>
+        </header>
+  <main>
+  <div class="admin-container">
+    <div id="adminLoginSection" class="login-section">
+      <div class="login-card">
+        <h1>Admin Panel</h1>
+        <h2>Admin Toegang</h2>
+        <form id="adminLoginForm" class="login-form">
+          <div class="form-group">
+            <label for="adminPassword">Admin Wachtwoord:</label>
+            <input type="password" id="adminPassword" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Inloggen als Admin</button>
+        </form>
+        <button class="btn btn-secondary" onclick="window.location.href='index.html'">Terug naar Home</button>
+        <div id="loginMessage" class="message"></div>
+      </div>
+    </div>
+
+    <div id="adminPanelSection" class="admin-panel" style="display: none;">
+      <header class="admin-header">
+        <h1>Admin Panel</h1>
+        <div class="header-buttons">
+          <button class="btn btn-secondary" onclick="window.location.href='index.html'">Terug naar Home</button>
+          <button class="btn btn-danger" onclick="adminLogout()">Admin Uitloggen</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <section class="settings-section">
+          <h2>Instellingen</h2>
+          <div id="instellingenSection">
+            <div class="settings-group">
+              <h3>Openingstijden Per Dag</h3>
+              <div id="dagTijden" class="dag-tijden-grid">
+                <div class="dag-tijd-item">
+                  <label>Maandag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="maandag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="maandag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="maandag_gesloten"> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Dinsdag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="dinsdag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="dinsdag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="dinsdag_gesloten"> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Woensdag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="woensdag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="woensdag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="woensdag_gesloten"> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Donderdag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="donderdag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="donderdag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="donderdag_gesloten"> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Vrijdag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="vrijdag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="vrijdag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="vrijdag_gesloten"> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Zaterdag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="zaterdag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="zaterdag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="zaterdag_gesloten" checked> Gesloten
+                    </label>
+                  </div>
+                </div>
+                <div class="dag-tijd-item">
+                  <label>Zondag:</label>
+                  <div class="tijd-inputs">
+                    <input type="time" id="zondag_start" value="08:00">
+                    <span>tot</span>
+                    <input type="time" id="zondag_eind" value="17:00">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="zondag_gesloten" checked> Gesloten
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>Afspraak Duur</h3>
+              <div class="form-group">
+                <label for="afspraakDuur">Duur in minuten:</label>
+                <input type="number" id="afspraakDuur" value="15" min="5" max="120">
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>Admin Wachtwoord Wijzigen</h3>
+              <div class="form-group">
+                <label for="nieuwAdminPassword">Nieuw admin wachtwoord:</label>
+                <input type="password" id="nieuwAdminPassword" placeholder="Nieuw wachtwoord">
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>Pauzes</h3>
+              <div id="pauzesSection">
+                <div id="pauzeLijst" class="pauze-lijst"></div>
+                <div class="pauze-form">
+                  <h4>Nieuwe pauze toevoegen:</h4>
+                  <div class="pauze-inputs">
+                    <div class="form-group">
+                      <label for="pauzeDatum">Datum:</label>
+                      <input type="date" id="pauzeDatum">
+                    </div>
+                    <div class="form-group">
+                      <label for="pauzeStart">Van:</label>
+                      <input type="time" id="pauzeStart">
+                    </div>
+                    <div class="form-group">
+                      <label for="pauzeEind">Tot:</label>
+                      <input type="time" id="pauzeEind">
+                    </div>
+                    <div class="form-group">
+                      <label for="pauzeBeschrijving">Beschrijving:</label>
+                      <input type="text" id="pauzeBeschrijving" placeholder="Lunch, vergadering, etc.">
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="voegPauzeToe()">Pauze Toevoegen</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-success" onclick="slaInstellingenOp()">Instellingen Opslaan</button>
+              <button class="btn btn-secondary" onclick="laadInstellingen()">Instellingen Laden</button>
+              <a class="btn btn-success" href="/download-data">Download Data Map</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="products-section">
+          <h2>Webshop Producten Beheer</h2>
+          <div class="producten-beheer">
+            <div class="product-form">
+              <h3>Nieuw Product Toevoegen</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="productNaam">Product Naam:</label>
+                  <input type="text" id="productNaam" placeholder="bijv. iPhone 14 Pro">
+                </div>
+                <div class="form-group">
+                  <label for="productMerk">Merk:</label>
+                  <select id="productMerk">
+                    <option value="">Selecteer merk</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Google">Google</option>
+                    <option value="OnePlus">OnePlus</option>
+                    <option value="Huawei">Huawei</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="productConditie">Conditie:</label>
+                  <select id="productConditie">
+                    <option value="">Selecteer conditie</option>
+                    <option value="Nieuw">Nieuw</option>
+                    <option value="Als nieuw">Als nieuw</option>
+                    <option value="Zeer goed">Zeer goed</option>
+                    <option value="Goed">Goed</option>
+                    <option value="Refurbished">Refurbished</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="productPrijs">Prijs (€):</label>
+                  <input type="number" id="productPrijs" step="0.01" min="0" placeholder="0.00">
+                </div>
+                <div class="form-group full-width">
+                  <label for="productBeschrijving">Beschrijving:</label>
+                  <textarea id="productBeschrijving" rows="3" placeholder="Beschrijving van het product..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <label for="productAfbeelding">Afbeelding URL (optioneel):</label>
+                  <input type="url" id="productAfbeelding" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group full-width">
+                  <button class="btn btn-primary" onclick="voegProductToe()">Product Toevoegen</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="huidige-producten">
+              <h3>Huidige Producten</h3>
+              <div id="productenLijst" class="producten-lijst"></div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="sales-prices-section">
+          <h2>Verkoop Prijzen Beheer</h2>
+          <div class="verkoop-prijzen-beheer">
+            <div class="prijs-form">
+              <h3>Nieuwe Prijs Toevoegen/Wijzigen</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="verkoopMerk">Merk:</label>
+                  <select id="verkoopMerk">
+                    <option value="">Selecteer merk</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Google">Google</option>
+                    <option value="OnePlus">OnePlus</option>
+                    <option value="Huawei">Huawei</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="verkoopModel">Model:</label>
+                  <select id="verkoopModel">
+                    <option value="">Selecteer eerst merk</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="verkoopPrijs">Basis Prijs (€):</label>
+                  <input type="number" id="verkoopPrijs" step="5" min="0" placeholder="0">
+                </div>
+                <div class="form-group">
+                  <button class="btn btn-primary" onclick="slaVerkoopPrijsOp()">Prijs Opslaan</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="huidige-prijzen">
+              <h3>Huidige Prijzen</h3>
+              <div id="verkoopPrijzenLijst" class="verkoop-prijzen-lijst"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="repairs-section">
+          <div class="section-header">
+            <h2>Geplande Reparaties</h2>
+            <button class="btn btn-primary" onclick="laadReparaties()">Vernieuwen</button>
+          </div>
+          <div id="reparatiesLijst" class="reparaties-lijst"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+  <footer>
+    <p id="alge-voorwaarde">&copy; 2025 IM-Mobile. Alle rechten voorbehouden.</p>
+    <p><a href="algemene-voorwaarden.html" id="algemene-voorwaarden-link">Algemene Voorwaarden</a></p>
+  </footer>
+</body>
+</html>

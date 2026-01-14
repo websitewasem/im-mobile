@@ -1,0 +1,1083 @@
+/* Modern Admin Panel Design */
+:root {
+  --admin-primary: #2563eb;
+  --admin-primary-hover: #1d4ed8;
+  --admin-secondary: #475569;
+  --admin-success: #059669;
+  --admin-warning: #d97706;
+  --admin-danger: #dc2626;
+  --admin-background: #f8fafc;
+  --admin-surface: #ffffff;
+  --admin-border: #e2e8f0;
+  --admin-text: #1e293b;
+  --admin-text-light: #64748b;
+  --admin-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --admin-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --admin-primary: #3b82f6;
+  --admin-primary-hover: #2563eb;
+  --admin-secondary: #64748b;
+  --admin-success: #10b981;
+  --admin-warning: #f59e0b;
+  --admin-danger: #ef4444;
+  --admin-background: #0f172a;
+  --admin-surface: #1e293b;
+  --admin-border: #334155;
+  --admin-text: #f1f5f9;
+  --admin-text-light: #94a3b8;
+  --admin-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3),
+    0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --admin-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3),
+    0 4px 6px -4px rgb(0 0 0 / 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background: var(--admin-background);
+  color: var(--admin-text);
+  line-height: 1.6;
+}
+
+/* Admin Container */
+.admin-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Login Section */
+.login-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--admin-primary) 0%,
+    #6366f1 50%,
+    var(--admin-primary-hover) 100%
+  );
+  padding: 2rem;
+}
+
+.login-card {
+  background: var(--admin-surface);
+  padding: 3rem;
+  border-radius: 24px;
+  box-shadow: var(--admin-shadow-lg);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  border: 1px solid var(--admin-border);
+}
+
+.login-card h1 {
+  color: var(--admin-primary);
+  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.login-card h2 {
+  color: var(--admin-text-light);
+  margin: 0 0 2rem 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+/* Admin Panel Layout */
+.admin-panel {
+  background: var(--admin-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  background: var(--admin-surface);
+  border-bottom: 1px solid var(--admin-border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--admin-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-header h1 {
+  color: var(--admin-text);
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--admin-text);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--admin-border);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  transition: all 0.2s ease-in-out;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+}
+
+/* Modern Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  gap: 0.5rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--admin-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--admin-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--admin-secondary);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #374151;
+}
+
+.btn-success {
+  background: var(--admin-success);
+  color: white;
+}
+
+.btn-success:hover {
+  background: #047857;
+}
+
+.btn-danger {
+  background: var(--admin-danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-warning {
+  background: var(--admin-warning);
+  color: white;
+}
+
+.btn-warning:hover {
+  background: #c2410c;
+}
+
+/* Settings Section */
+.settings-section {
+  background: var(--admin-surface);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+}
+
+.settings-section h2 {
+  color: var(--admin-text);
+  margin: 0 0 2rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.settings-section h2::before {
+  content: "⚙️";
+  font-size: 1.25rem;
+}
+
+.settings-group {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.settings-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-group h3 {
+  color: var(--admin-primary);
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Opening Hours Grid */
+.dag-tijden-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.dag-tijd-item {
+  background: var(--admin-background);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--admin-border);
+  transition: all 0.2s ease-in-out;
+}
+
+.dag-tijd-item:hover {
+  box-shadow: var(--admin-shadow);
+  transform: translateY(-1px);
+}
+
+/* Product Management Styles */
+.products-section {
+  background: var(--admin-surface);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+}
+
+.products-section h2 {
+  color: var(--admin-text);
+  margin: 0 0 2rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.products-section h2::before {
+  content: "📦";
+  font-size: 1.25rem;
+}
+
+.producten-beheer {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+.product-form {
+  background: var(--admin-background);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--admin-border);
+}
+
+.product-form h3 {
+  color: var(--admin-primary);
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.producten-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-item {
+  background: var(--admin-background);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  transition: all 0.2s ease-in-out;
+}
+
+.product-item:hover {
+  box-shadow: var(--admin-shadow);
+  transform: translateY(-2px);
+}
+
+.product-image {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.product-image img:hover {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 1rem;
+}
+
+.product-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--admin-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.product-price {
+  color: var(--admin-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+
+.product-desc {
+  color: var(--admin-text-light);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0 0 1rem 0;
+}
+
+.product-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  min-height: 36px;
+}
+
+.dag-tijd-item label {
+  font-weight: 700;
+  color: var(--admin-text);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tijd-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tijd-inputs input[type="time"] {
+  flex: 1;
+  min-width: 120px;
+}
+
+.tijd-inputs span {
+  font-weight: 600;
+  color: var(--admin-text-light);
+  font-size: 0.875rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  margin: 0;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.checkbox-label:hover {
+  background: var(--admin-border);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Pause Section */
+.pauze-form {
+  background: var(--admin-background);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-top: 1.5rem;
+  border: 1px solid var(--admin-border);
+}
+
+.pauze-form h4 {
+  color: var(--admin-text);
+  margin: 0 0 1.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pauze-form h4::before {
+  content: "⏸️";
+}
+
+.pauze-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pauze-lijst {
+  background: var(--admin-background);
+  padding: 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--admin-border);
+}
+
+.pauze-lijst h5 {
+  color: var(--admin-primary);
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pauze-lijst h5::before {
+  content: "📋";
+}
+
+.pauze-lijst ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pauze-lijst li {
+  background: var(--admin-surface);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.pauze-lijst li:hover {
+  box-shadow: var(--admin-shadow);
+  transform: translateY(-1px);
+}
+
+.pauze-lijst li:last-child {
+  margin-bottom: 0;
+}
+
+/* Settings Actions */
+.settings-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--admin-border);
+  flex-wrap: wrap;
+}
+
+/* Repairs Section */
+.repairs-section {
+  background: var(--admin-surface);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--admin-primary);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-header h2 {
+  color: var(--admin-primary);
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-header h2::before {
+  content: "🔧";
+  font-size: 1.25rem;
+}
+
+/* Modern Table Design */
+.reparaties-lijst {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+
+.reparaties-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--admin-surface);
+  font-size: 0.875rem;
+}
+
+.reparaties-tabel thead {
+  background: linear-gradient(
+    135deg,
+    var(--admin-primary),
+    var(--admin-primary-hover)
+  );
+}
+
+.reparaties-tabel th {
+  padding: 1rem 0.75rem;
+  text-align: left;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  border: none;
+}
+
+.reparaties-tabel td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid var(--admin-border);
+  vertical-align: middle;
+}
+
+.reparaties-tabel tbody tr {
+  transition: all 0.2s ease-in-out;
+}
+
+.reparaties-tabel tbody tr:hover {
+  background: var(--admin-background);
+  transform: scale(1.001);
+}
+
+.reparaties-tabel tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  gap: 0.375rem;
+}
+
+.status-gepland {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-gereed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-geaccepteerd {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-afgewezen {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-verlopen {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+[data-theme="dark"] .status-gepland {
+  background: #451a03;
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .status-gereed {
+  background: #064e3b;
+  color: #34d399;
+}
+
+[data-theme="dark"] .status-geaccepteerd {
+  background: #064e3b;
+  color: #34d399;
+}
+
+[data-theme="dark"] .status-afgewezen {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .status-pending {
+  background: #451a03;
+  color: #fbbf24;
+}
+
+/* Action Buttons */
+.actie-knoppen {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 180px;
+}
+
+.delete-btn,
+.completed-btn,
+.view-btn,
+.verder-lezen-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.delete-btn {
+  background: var(--admin-danger);
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.completed-btn {
+  background: var(--admin-success);
+  color: white;
+}
+
+.completed-btn:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+
+.view-btn {
+  background: #0ea5e9;
+  color: white;
+}
+
+.view-btn:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+}
+
+.verder-lezen-btn {
+  background: #6366f1;
+  color: white;
+  margin-right: 0.5rem;
+}
+
+.verder-lezen-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* Cell Content */
+.cell-content {
+  position: relative;
+}
+
+.cell-content.truncated {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Modal/Expanded Content */
+.expanded-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.expanded-content-inner {
+  background: var(--admin-surface);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 80%;
+  max-height: 80%;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--admin-shadow-lg);
+  border: 1px solid var(--admin-border);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sluit-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--admin-danger);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+  font-weight: 600;
+}
+
+.sluit-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* Date Display */
+.gereed-datum {
+  font-size: 0.75rem;
+  color: var(--admin-text-light);
+  font-style: italic;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Messages */
+.message {
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 1rem 0;
+  font-weight: 500;
+  border-left: 4px solid;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.message.success {
+  background: #dcfce7;
+  color: #166534;
+  border-left-color: var(--admin-success);
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left-color: var(--admin-danger);
+}
+
+[data-theme="dark"] .message.success {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+[data-theme="dark"] .message.error {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .admin-content {
+    padding: 1.5rem;
+  }
+
+  .dag-tijden-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reparaties-tabel {
+    font-size: 0.75rem;
+  }
+
+  .reparaties-tabel th,
+  .reparaties-tabel td {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    padding: 2rem;
+    margin: 1rem;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .settings-actions {
+    flex-direction: column;
+  }
+
+  .tijd-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pauze-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .pauze-lijst li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .actie-knoppen {
+    justify-content: center;
+    min-width: auto;
+  }
+
+  .expanded-content {
+    padding: 1rem;
+  }
+
+  .expanded-content-inner {
+    max-width: 95%;
+    max-height: 90%;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .login-card h1 {
+    font-size: 2rem;
+  }
+
+  .settings-section,
+  .repairs-section {
+    padding: 1.5rem;
+  }
+
+  .dag-tijd-item {
+    padding: 1rem;
+  }
+
+  .pauze-form {
+    padding: 1.5rem;
+  }
+
+  .reparaties-lijst {
+    overflow-x: auto;
+  }
+
+  .reparaties-tabel {
+    min-width: 800px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  animation: spin 1s linear infinite;
+}
+
+/* Focus styles for accessibility */
+.btn:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .login-section,
+  .admin-header,
+  .settings-section {
+    display: none !important;
+  }
+
+  .repairs-section {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "reparatie-systeem",
+  "version": "1.0.0",
+  "description": "Reparatie planning systeem",
+  "main": "scripts/server.js",
+  "scripts": {
+    "start": "node scripts/server.js",
+    "dev": "nodemon scripts/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "archiver": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
