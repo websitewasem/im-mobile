@@ -129,14 +129,17 @@ a:hover {
 
 /* Top bar */
 .top-bar {
-  background-color: var(--surface-color);
-  border-bottom: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
   padding: 12px 20px;
   font-size: 0.875rem;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--glass-shadow);
 }
 
 .top-bar-content {

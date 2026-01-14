@@ -390,14 +390,17 @@
 }
 
 .opening-hours {
-  background: var(--surface-color);
+  background: var(--glass-bg);
   padding: 2rem;
   border-radius: 15px;
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--glass-border);
   margin-top: 3rem;
   width: 90vw;
   justify-self: center;
   align-self: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
 }
 
 .opening-hours h2 {
